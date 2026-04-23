@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dégué Délice — Saveurs Artisanales du Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ===================== RESET & VARIABLES ===================== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bordeaux: #6B1A2A;
+    --bordeaux-light: #8B2A3E;
+    --or: #C8962A;
+    --or-light: #E4B84A;
+    --or-pale: #F5DFA0;
+    --creme: #FDF6EC;
+    --creme-dark: #F0E4CC;
+    --vert: #3A6B3A;
+    --vert-light: #5A9B5A;
+    --blanc: #FEFEFE;
+    --texte-dark: #1A0A0E;
+    --texte-mid: #4A2A30;
+    --texte-light: #9A7A7E;
+    --gradient-or: linear-gradient(135deg, #C8962A 0%, #E4B84A 50%, #C8962A 100%);
+    --gradient-bordeaux: linear-gradient(135deg, #6B1A2A 0%, #8B2A3E 100%);
+    --shadow-or: 0 8px 32px rgba(200,150,42,0.3);
+    --shadow-dark: 0 16px 48px rgba(26,10,14,0.2);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--creme);
+    color: var(--texte-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===================== NOISE TEXTURE OVERLAY ===================== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===================== SCROLLBAR ===================== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--creme-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--or); border-radius: 3px; }
+
+  /* ===================== TYPOGRAPHY ===================== */
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+  .serif { font-family: 'Playfair Display', serif; }
+  
+  /* ===================== UTILITY ===================== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--or);
+    margin-bottom: 16px;
+  }
+  .section-tag::before, .section-tag::after {
+    content: ''; width: 24px; height: 1px; background: var(--or);
+  }
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600; line-height: 1.1;
+    color: var(--bordeaux);
+  }
+  .gold-text { color: var(--or); }
+  .divider {
+    width: 60px; height: 2px;
+    background: var(--gradient-or);
+    margin: 24px auto;
+    border-radius: 2px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px;
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    border-radius: 50px; transition: all 0.3s ease;
+  }
+  .btn-gold {
+    background: var(--gradient-or);
+    color: var(--blanc);
+    box-shadow: var(--shadow-or);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,150,42,0.5);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--or);
+    border: 1.5px solid var(--or);
+  }
+  .btn-outline:hover {
+    background: var(--or);
+    color: var(--blanc);
+    transform: translateY(-2px);
+  }
+  .btn-bordeaux {
+    background: var(--gradient-bordeaux);
+    color: var(--creme);
+    box-shadow: 0 8px 24px rgba(107,26,42,0.3);
+  }
+  .btn-bordeaux:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(107,26,42,0.5);
+  }
+
+  /* ===================== REVEAL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ===================== NAVBAR ===================== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 0;
+    transition: all 0.4s ease;
+  }
+  .navbar.scrolled {
+    background: rgba(253,246,236,0.95);
+    backdrop-filter: blur(20px);
+    padding: 12px 0;
+    box-shadow: 0 4px 24px rgba(107,26,42,0.1);
+  }
+  .navbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; flex-direction: column; line-height: 1;
+    text-decoration: none;
+  }
+  .nav-logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--bordeaux);
+    letter-spacing: 1px;
+  }
+  .nav-logo-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--or);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; color: var(--texte-mid);
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--or);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--or); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    padding: 10px 24px !important;
+    font-size: 11px !important;
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--bordeaux);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--creme);
+    z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 40px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 600;
+    color: var(--bordeaux); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--or); }
+  .mobile-close {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 28px; cursor: pointer; color: var(--bordeaux);
+  }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(107,26,42,0.85) 0%, rgba(26,10,14,0.7) 40%, rgba(200,150,42,0.3) 100%),
+      url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(200,150,42,0.15) 0%, transparent 70%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8962A' fill-opacity='0.06'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,150,42,0.2);
+    border: 1px solid rgba(200,150,42,0.4);
+    backdrop-filter: blur(10px);
+    padding: 8px 20px; border-radius: 50px;
+    font-size: 11px; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--or-light);
+    margin-bottom: 32px;
+    animation: fadeSlideDown 0.8s ease 0.2s both;
+  }
+  .hero-badge i { font-size: 10px; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700; line-height: 1.0;
+    color: var(--blanc);
+    margin-bottom: 8px;
+    animation: fadeSlideDown 0.8s ease 0.4s both;
+  }
+  .hero-title-italic {
+    font-style: italic; color: var(--or-light);
+    font-weight: 300;
+  }
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300; line-height: 1.7;
+    color: rgba(253,246,236,0.85);
+    margin-bottom: 48px; max-width: 520px;
+    animation: fadeSlideDown 0.8s ease 0.6s both;
+  }
+  .hero-ctas {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    animation: fadeSlideDown 0.8s ease 0.8s both;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(253,246,236,0.6); font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; z-index: 2;
+    animation: bounce 2s ease infinite;
+  }
+  .hero-scroll i { font-size: 18px; }
+  .hero-orbs {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.15;
+  }
+  .orb-1 { width: 400px; height: 400px; background: var(--or); top: -100px; right: -100px; }
+  .orb-2 { width: 300px; height: 300px; background: var(--bordeaux-light); bottom: -50px; left: 20%; }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ===================== STATS BAR ===================== */
+  .stats-bar {
+    background: var(--bordeaux);
+    padding: 28px 0;
+    position: relative;
+  }
+  .stats-bar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gradient-or);
+  }
+  .stats-inner {
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 24px;
+  }
+  .stat-item {
+    text-align: center; color: var(--blanc);
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--or-light); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 400; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(253,246,236,0.7);
+    margin-top: 4px;
+  }
+
+  /* ===================== ABOUT ===================== */
+  .about {
+    padding: 120px 0;
+    position: relative; overflow: hidden;
+  }
+  .about::before {
+    content: '';
+    position: absolute; left: -200px; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,42,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-image-wrapper {
+    position: relative;
+  }
+  .about-image {
+    width: 100%; height: 520px; object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-dark);
+  }
+  .about-image-accent {
+    position: absolute;
+    width: 180px; height: 180px;
+    bottom: -30px; right: -30px;
+    background: var(--gradient-or);
+    border-radius: var(--radius);
+    z-index: -1;
+    opacity: 0.6;
+  }
+  .about-image-frame {
+    position: absolute;
+    top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 1.5px solid var(--or);
+    border-radius: var(--radius);
+    opacity: 0.3; pointer-events: none;
+  }
+  .about-badge {
+    position: absolute; top: 32px; right: -24px;
+    background: var(--bordeaux);
+    color: var(--blanc); padding: 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-dark);
+    border: 2px solid rgba(200,150,42,0.3);
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--or-light); line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 9px; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(253,246,236,0.7);
+    margin-top: 4px;
+  }
+  .about-text { }
+  .about-text p {
+    font-size: 1.05rem; font-weight: 300;
+    line-height: 1.9; color: var(--texte-mid);
+    margin-bottom: 20px;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 40px;
+  }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px; background: var(--blanc);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--creme-dark);
+  }
+  .about-feature i {
+    font-size: 18px; color: var(--or);
+    margin-top: 2px;
+  }
+  .about-feature h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--bordeaux); margin-bottom: 2px;
+  }
+  .about-feature p {
+    font-size: 12px !important; line-height: 1.5 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* ===================== PRODUCTS ===================== */
+  .products {
+    padding: 120px 0;
+    background: linear-gradient(180deg, var(--creme) 0%, var(--creme-dark) 100%);
+    position: relative;
+  }
+  .products::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8962A' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .products-header { text-align: center; margin-bottom: 64px; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; position: relative; z-index: 1;
+  }
+  .product-card {
+    background: var(--blanc);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(107,26,42,0.08);
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 24px 60px rgba(107,26,42,0.15);
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gradient-or);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-image-wrapper {
+    position: relative; overflow: hidden;
+    height: 260px;
+  }
+  .product-image {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-image { transform: scale(1.08); }
+  .product-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--bordeaux);
+    color: var(--or-light); padding: 6px 14px;
+    border-radius: 50px; font-size: 10px;
+    font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(107,26,42,0.8) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 24px;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-body { padding: 28px; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 700;
+    color: var(--bordeaux); margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 0.9rem; line-height: 1.7;
+    color: var(--texte-light); margin-bottom: 24px;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 20px; border-top: 1px solid var(--creme-dark);
+  }
+  .product-price-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--texte-light);
+  }
+  .product-stars { color: var(--or); font-size: 12px; }
+  .product-card .btn { font-size: 11px; padding: 10px 20px; }
+
+  /* ===================== EVENTS ===================== */
+  .events {
+    padding: 120px 0;
+    background: var(--bordeaux);
+    position: relative; overflow: hidden;
+  }
+  .events::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8962A' fill-opacity='0.05'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .events::after {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,42,0.15) 0%, transparent 70%);
+  }
+  .events-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; position: relative; z-index: 2;
+  }
+  .events-text .section-tag { color: var(--or-light); }
+  .events-text .section-tag::before, .events-text .section-tag::after { background: var(--or-light); }
+  .events-text .section-title { color: var(--creme); }
+  .events-text p {
+    font-size: 1.05rem; line-height: 1.9;
+    color: rgba(253,246,236,0.75); margin-bottom: 16px;
+  }
+  .events-list {
+    list-style: none; margin: 32px 0 40px;
+  }
+  .events-list li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid rgba(200,150,42,0.15);
+    color: rgba(253,246,236,0.9); font-size: 0.95rem;
+  }
+  .events-list li i { color: var(--or); font-size: 14px; width: 20px; }
+  .events-image-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .event-img {
+    border-radius: var(--radius); overflow: hidden;
+    position: relative;
+  }
+  .event-img:first-child { grid-row: span 2; }
+  .event-img img {
+    width: 100%; height: 100%; min-height: 200px;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .event-img:hover img { transform: scale(1.05); }
+  .event-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(107,26,42,0.5), transparent);
+  }
+
+  /* ===================== WHY US ===================== */
+  .why-us {
+    padding: 120px 0;
+    background: var(--blanc);
+  }
+  .why-header { text-align: center; margin-bottom: 72px; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .why-card {
+    padding: 40px 32px; text-align: center;
+    border-radius: 20px;
+    background: var(--creme);
+    border: 1px solid var(--creme-dark);
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 0; background: var(--gradient-bordeaux);
+    transition: height 0.4s;
+    z-index: 0;
+  }
+  .why-card:hover::before { height: 100%; }
+  .why-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-dark); }
+  .why-card > * { position: relative; z-index: 1; }
+  .why-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--gradient-or);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: var(--shadow-or);
+    font-size: 28px; color: var(--blanc);
+    transition: transform 0.4s;
+  }
+  .why-card:hover .why-icon { transform: scale(1.1) rotate(5deg); }
+  .why-card h3 {
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--bordeaux); margin-bottom: 12px;
+    transition: color 0.4s;
+  }
+  .why-card:hover h3 { color: var(--or-light); }
+  .why-card p {
+    font-size: 0.9rem; line-height: 1.7;
+    color: var(--texte-light); transition: color 0.4s;
+  }
+  .why-card:hover p { color: rgba(253,246,236,0.75); }
+
+  /* ===================== TESTIMONIALS ===================== */
+  .testimonials {
+    padding: 120px 0;
+    background: linear-gradient(135deg, var(--creme) 0%, var(--creme-dark) 100%);
+    position: relative; overflow: hidden;
+  }
+  .testimonials::before {
+    content: '"';
+    position: absolute; top: -60px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px; font-weight: 700;
+    color: var(--bordeaux); opacity: 0.04;
+    line-height: 1; pointer-events: none;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 64px; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .testimonial-card {
+    background: var(--blanc);
+    border-radius: 20px; padding: 40px 32px;
+    box-shadow: 0 4px 24px rgba(107,26,42,0.06);
+    position: relative;
+    transition: all 0.4s ease;
+    border: 1px solid var(--creme-dark);
+  }
+  .testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(107,26,42,0.12);
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px; line-height: 1;
+    color: var(--or); margin-bottom: 16px; opacity: 0.4;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    line-height: 1.8; color: var(--texte-mid);
+    margin-bottom: 28px;
+  }
+  .testimonial-stars { color: var(--or); font-size: 14px; margin-bottom: 20px; }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 20px; border-top: 1px solid var(--creme-dark);
+  }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--or);
+  }
+  .author-name {
+    font-weight: 600; font-size: 14px; color: var(--bordeaux);
+  }
+  .author-location {
+    font-size: 11px; color: var(--texte-light);
+    letter-spacing: 1px;
+  }
+
+  /* ===================== GALLERY ===================== */
+  .gallery {
+    padding: 120px 0;
+    background: var(--texte-dark);
+  }
+  .gallery-header { text-align: center; margin-bottom: 64px; }
+  .gallery-header .section-title { color: var(--creme); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 16px;
+  }
+  .gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden; position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(107,26,42,0.7), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end;
+    padding: 20px;
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  .gallery-item-overlay span {
+    color: var(--or-light); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* ===================== CONTACT ===================== */
+  .contact {
+    padding: 120px 0;
+    background: var(--creme);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .contact-info .section-title { margin-bottom: 24px; }
+  .contact-info p {
+    font-size: 1rem; line-height: 1.8;
+    color: var(--texte-mid); margin-bottom: 40px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+    background: var(--blanc);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--creme-dark);
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .contact-item:hover {
+    border-color: var(--or);
+    box-shadow: 0 4px 20px rgba(200,150,42,0.15);
+    transform: translateX(4px);
+  }
+  .contact-item-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--gradient-or);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blanc); font-size: 18px; flex-shrink: 0;
+  }
+  .contact-item-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--texte-light); margin-bottom: 2px;
+  }
+  .contact-item-value {
+    font-weight: 500; color: var(--bordeaux); font-size: 1rem;
+  }
+  .map-wrapper {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-dark);
+    height: 400px;
+    border: 3px solid var(--or);
+  }
+  .map-wrapper iframe {
+    width: 100%; height: 100%; border: none;
+  }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--bordeaux) 0%, #3A1020 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--creme); text-align: center; gap: 16px;
+  }
+  .map-placeholder i { font-size: 48px; color: var(--or); }
+  .map-placeholder h3 {
+    font-size: 1.4rem; color: var(--or-light);
+  }
+  .map-placeholder p {
+    font-size: 0.9rem; color: rgba(253,246,236,0.7);
+  }
+
+  /* ===================== FOOTER ===================== */
+  .footer {
+    background: var(--texte-dark);
+    padding: 80px 0 40px;
+    position: relative; overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gradient-or);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--creme); margin-bottom: 4px;
+  }
+  .footer-logo-sub {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 20px;
+  }
+  .footer-brand p {
+    font-size: 0.9rem; line-height: 1.7;
+    color: rgba(253,246,236,0.55); margin-bottom: 28px;
+  }
+  .footer-socials {
+    display: flex; gap: 12px;
+  }
+  .footer-social {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(200,150,42,0.1);
+    border: 1px solid rgba(200,150,42,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--or); font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .footer-social:hover {
+    background: var(--or); color: var(--blanc);
+    transform: translateY(-3px);
+  }
+  .footer-col h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    text-decoration: none; color: rgba(253,246,236,0.55);
+    font-size: 0.9rem; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--or-light); }
+  .footer-bottom {
+    padding-top: 40px; border-top: 1px solid rgba(200,150,42,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p {
+    font-size: 12px; color: rgba(253,246,236,0.4);
+  }
+  .footer-bottom span { color: var(--or); }
+
+  /* ===================== FLOATING WHATSAPP ===================== */
+  .whatsapp-float {
+    position: fixed; bottom: 32px; right: 32px; z-index: 9998;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .whatsapp-tooltip {
+    background: var(--blanc);
+    color: var(--texte-dark); font-size: 13px; font-weight: 500;
+    padding: 10px 18px; border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    opacity: 0; transform: translateX(10px);
+    transition: all 0.3s; pointer-events: none;
+    white-space: nowrap;
+  }
+  .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; transform: translateX(0); }
+  .whatsapp-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    text-decoration: none; color: var(--blanc);
+    font-size: 28px;
+    animation: pulse-wa 2s ease infinite;
+    transition: transform 0.3s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); animation: none; }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.7); }
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-badge { right: 16px; }
+    .events-grid { grid-template-columns: 1fr; }
+    .events-image-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .events-image-grid .event-img:first-child { grid-row: span 1; }
+    .products-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+    }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+    .hero-title { font-size: 3rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .whatsapp-float { bottom: 20px; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-main">Dégué Délice</span>
+        <span class="nav-logo-sub">Boutique Artisanale</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Notre Histoire</a></li>
+        <li><a href="#products">Nos Produits</a></li>
+        <li><a href="#events">Événements</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20passer%20une%20commande%20%F0%9F%98%8A" target="_blank" class="btn btn-gold nav-cta">Commander</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></span>
+  <a href="#about" onclick="toggleMenu()">Notre Histoire</a>
+  <a href="#products" onclick="toggleMenu()">Nos Produits</a>
+  <a href="#events" onclick="toggleMenu()">Événements</a>
+  <a href="#why" onclick="toggleMenu()">Pourquoi Nous</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20passer%20une%20commande%20%F0%9F%98%8A" target="_blank" class="btn btn-gold" style="margin-top:20px">Commander sur WhatsApp</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i>
+        Boutique Artisanale — Porto-Novo, Bénin
+        <i class="fas fa-star"></i>
+      </div>
+      <h1 class="hero-title">
+        Là où le<br>
+        <span class="hero-title-italic">goût retrouve</span><br>
+        ses racines
+      </h1>
+      <p class="hero-subtitle">
+        Dégué au couscous, dégué au mil, yaourt onctueux au lait frais — chaque cuillère est un voyage au cœur de l'Afrique de l'Ouest, préparée avec amour, tradition et fierté.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20passer%20une%20commande%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+          <i class="fab fa-whatsapp"></i>
+          Commander maintenant
+        </a>
+        <a href="#products" class="btn btn-outline" style="color: rgba(253,246,236,0.9); border-color: rgba(253,246,236,0.4);">
+          <i class="fas fa-bowl-food"></i>
+          Voir nos produits
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ==================== STATS BAR ==================== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Naturel & Artisanal</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.1s">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Clients Satisfaits</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.2s">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Produits Signature</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.3s">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Saveur Authentique</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrapper reveal-left">
+        <div class="about-image-frame"></div>
+        <img 
+          src="https://images.unsplash.com/photo-1571167530149-c1105da4b1d5?w=800&q=80" 
+          alt="Préparation artisanale Dégué Délice" 
+          class="about-image"
+          onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80'"
+        >
+        <div class="about-image-accent"></div>
+        <div class="about-badge">
+          <div class="about-badge-num">♥</div>
+          <div class="about-badge-text">Fait avec<br>amour</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-tag">Notre Histoire</div>
+        <h2 class="section-title">
+          Une passion née<br>
+          <span class="gold-text">au cœur du foyer</span>
+        </h2>
+        <div class="divider" style="margin-left:0"></div>
+        <p>
+          Dégué Délice est née d'un rêve simple et puissant : partager les saveurs authentiques de l'Afrique de l'Ouest avec chaque famille de Porto-Novo et au-delà. Depuis notre cuisine artisanale à Koutongbé, chaque pot de yaourt, chaque bol de dégué est préparé avec des ingrédients soigneusement sélectionnés et un savoir-faire transmis de génération en génération.
+        </p>
+        <p>
+          Nous croyons que la meilleure nourriture est celle qui raconte une histoire — celle de nos aïeules, celle de notre terre, celle de notre culture vibrante. Ici, pas de colorants, pas de conservateurs. Seulement la pureté du lait frais, du mil doré et du couscous fondant, sublimés par des mains expertes et un cœur généreux.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <i class="fas fa-leaf"></i>
+            <div>
+              <h4>100% Naturel</h4>
+              <p>Ingrédients frais, sans additifs ni conservateurs</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-hands-holding-heart"></i>
+            <div>
+              <h4>Fait Maison</h4>
+              <p>Préparé avec amour chaque jour à Koutongbé</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-certificate"></i>
+            <div>
+              <h4>Recettes Ancestrales</h4>
+              <p>Un savoir-faire authentiquement africain</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-truck-fast"></i>
+            <div>
+              <h4>Livraison Rapide</h4>
+              <p>Commandez, recevez, régalez-vous !</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRODUCTS ==================== -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="products-header reveal">
+      <div class="section-tag">Nos Créations</div>
+      <h2 class="section-title">
+        Des saveurs qui<br>
+        <span class="gold-text">parlent à l'âme</span>
+      </h2>
+      <div class="divider"></div>
+      <p style="max-width:500px; margin:0 auto; color: var(--texte-light); line-height:1.8;">
+        Chaque produit est une célébration de notre héritage culinaire — onctueux, naturel, inoubliable.
+      </p>
+    </div>
+    <div class="products-grid">
+
+      <!-- Yaourt au Lait -->
+      <div class="product-card reveal" style="transition-delay:0.1s">
+        <div class="product-image-wrapper">
+          <span class="product-tag">Signature</span>
+          <img 
+            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" 
+            alt="Yaourt au lait Dégué Délice" 
+            class="product-image"
+            onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80'"
+          >
+          <div class="product-overlay">
+            <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20commander%20du%20Yaourt%20au%20lait%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+              <i class="fab fa-whatsapp"></i> Commander
+            </a>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">Yaourt au Lait</h3>
+          <p class="product-desc">
+            D'une onctuosité incomparable, notre yaourt artisanal est élaboré à partir de lait frais de qualité supérieure. Sa texture veloutée et son goût délicat vous transportent directement dans les douceurs du terroir béninois.
+          </p>
+          <div class="product-footer">
+            <div>
+              <div class="product-price-label">Disponible maintenant</div>
+              <div class="product-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+            <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20commander%20du%20Yaourt%20au%20lait%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+              <i class="fab fa-whatsapp"></i> Commander
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dégué au Couscous -->
+      <div class="product-card reveal" style="transition-delay:0.2s">
+        <div class="product-image-wrapper">
+          <span class="product-tag">Best-seller</span>
+          <img 
+            src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80" 
+            alt="Dégué au couscous" 
+            class="product-image"
+            onerror="this.src='https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80'"
+          >
+          <div class="product-overlay">
+            <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20commander%20du%20D%C3%A9gu%C3%A9%20au%20couscous%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+              <i class="fab fa-whatsapp"></i> Commander
+            </a>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">Dégué au Couscous</h3>
+          <p class="product-desc">
+            Un mariage parfait entre le couscous fondant et notre yaourt maison onctueux. Sucré juste comme il faut, rafraîchissant et nourrissant — le vrai goût de l'Afrique dans votre assiette, à chaque bouchée.
+          </p>
+          <div class="product-footer">
+            <div>
+              <div class="product-price-label">Disponible maintenant</div>
+              <div class="product-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+            <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20commander%20du%20D%C3%A9gu%C3%A9%20au%20couscous%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+              <i class="fab fa-whatsapp"></i> Commander
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dégué au Mil -->
+      <div class="product-card reveal" style="transition-delay:0.3s">
+        <div class="product-image-wrapper">
+          <span class="product-tag">Traditionnel</span>
+          <img 
+            src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" 
+            alt="Dégué au mil" 
+            class="product-image"
+            onerror="this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80'"
+          >
+          <div class="product-overlay">
+            <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20commander%20du%20D%C3%A9gu%C3%A9%20au%20mil%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+              <i class="fab fa-whatsapp"></i> Commander
+            </a>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">Dégué au Mil</h3>
+          <p class="product-desc">
+            La version la plus authentique de notre dégué signature. Le mil, grain sacré de nos ancêtres, rencontre notre yaourt artisanal pour créer une expérience gustative profondément enracinée dans nos traditions les plus nobles.
+          </p>
+          <div class="product-footer">
+            <div>
+              <div class="product-price-label">Disponible maintenant</div>
+              <div class="product-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+            <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20commander%20du%20D%C3%A9gu%C3%A9%20au%20mil%20%F0%9F%98%8A" target="_blank" class="btn btn-gold">
+              <i class="fab fa-whatsapp"></i> Commander
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EVENTS ==================== -->
+<section class="events" id="events">
+  <div class="container">
+    <div class="events-grid">
+      <div class="events-text reveal-left">
+        <div class="section-tag">Commandes Spéciales</div>
+        <h2 class="section-title">
+          Rendez chaque<br>
+          <span style="color: var(--or-light);">célébration mémorable</span>
+        </h2>
+        <div class="divider" style="margin-left:0; background: linear-gradient(135deg, #E4B84A, #C8962A)"></div>
+        <p>
+          Un mariage, un baptême, un anniversaire, une réunion familiale — chaque occasion mérite le meilleur. Dégué Délice propose des commandes en grande quantité, adaptées à tous vos événements.
+        </p>
+        <p>
+          Faites plaisir à vos invités avec des saveurs authentiques et généreuses. Nous préparons votre commande avec soin, dans les délais que vous nous fixez. Du petit rassemblement familial à la grande fête, nous sommes là pour vous.
+        </p>
+        <ul class="events-list">
+          <li><i class="fas fa-rings-wedding"></i> Mariages & cérémonies traditionnelles</li>
+          <li><i class="fas fa-baby"></i> Baptêmes & cérémonies de naming</li>
+          <li><i class="fas fa-cake-candles"></i> Anniversaires & fêtes privées</li>
+          <li><i class="fas fa-users"></i> Réunions familiales & d'entreprise</li>
+          <li><i class="fas fa-church"></i> Événements religieux & culturels</li>
+          <li><i class="fas fa-graduation-cap"></i> Remises de diplômes & célébrations</li>
+        </ul>
+        <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20une%20commande%20pour%20un%20%C3%A9v%C3%A9nement%20%F0%9F%8E%89" target="_blank" class="btn btn-gold">
+          <i class="fab fa-whatsapp"></i>
+          Faites le plaisir à vos invités
+        </a>
+      </div>
+      <div class="events-image-grid reveal-right">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&q=80" alt="Événement festif" onerror="this.src='https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80'">
+          <div class="event-img-overlay"></div>
+        </div>
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&q=80" alt="Mariage africain" onerror="this.src='https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&q=80'">
+          <div class="event-img-overlay"></div>
+        </div>
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=80" alt="Célébration" onerror="this.src='https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&q=80'">
+          <div class="event-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section class="why-us" id="why">
+  <div class="container">
+    <div class="why-header reveal">
+      <div class="section-tag">Nos Engagements</div>
+      <h2 class="section-title">
+        Pourquoi choisir<br>
+        <span class="gold-text">Dégué Délice ?</span>
+      </h2>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal" style="transition-delay:0.05s">
+        <div class="why-icon"><i class="fas fa-seedling"></i></div>
+        <h3>100% Naturel</h3>
+        <p>Pas d'additifs, pas de colorants, pas de conservateurs. Que du vrai, que du bon — comme nos grand-mères le faisaient.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.1s">
+        <div class="why-icon"><i class="fas fa-heart"></i></div>
+        <h3>Fait Maison</h3>
+        <p>Chaque produit est préparé à la main, avec amour et attention, dans notre atelier artisanal de Koutongbé.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.15s">
+        <div class="why-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Livraison Rapide</h3>
+        <p>Commandez via WhatsApp et recevez votre commande rapidement. Parce que la gourmandise n'attend pas !</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.2s">
+        <div class="why-icon"><i class="fas fa-coins"></i></div>
+        <h3>Prix Accessibles</h3>
+        <p>Le premium africain à portée de toutes les bourses. Qualité supérieure, tarifs justes et transparents.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.25s">
+        <div class="why-icon"><i class="fas fa-sliders"></i></div>
+        <h3>Sur Mesure</h3>
+        <p>Petites ou grandes quantités, commandes personnalisées pour vos événements — nous nous adaptons à vous.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.3s">
+        <div class="why-icon"><i class="fas fa-award"></i></div>
+        <h3>Qualité Garantie</h3>
+        <p>Chaque pot quitte notre atelier après un contrôle rigoureux. Votre satisfaction est notre fierté absolue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-tag">Ils nous font confiance</div>
+      <h2 class="section-title">
+        Ce que disent<br>
+        <span class="gold-text">nos clients</span>
+      </h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">
+          J'ai commandé 80 bols de dégué pour le baptême de mon fils et c'était un véritable succès. Tout le monde en parlait encore à la fin de la fête. Le goût était exactement comme celui de ma grand-mère — authentique, doux et inoubliable.
+        </p>
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Aicha M." class="author-avatar">
+          <div>
+            <div class="author-name">Aïcha Mensah</div>
+            <div class="author-location">Porto-Novo, Bénin</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:0.2s">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">
+          Le yaourt de Dégué Délice est simplement le meilleur que j'ai jamais goûté. Onctueux, frais, naturel — mes enfants en redemandent chaque matin. Je commande chaque semaine et je ne suis jamais déçu. Service rapide et produits toujours parfaits !
+        </p>
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Kofi A." class="author-avatar">
+          <div>
+            <div class="author-name">Kofi Agbossou</div>
+            <div class="author-location">Cotonou, Bénin</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:0.3s">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">
+          Pour notre mariage, nous avions besoin de quelque chose de spécial pour nos 200 invités. Dégué Délice a tout géré avec professionnalisme. Le dégué au mil a fait l'unanimité — même les invités de France ont pris des photos et demandé la recette !
+        </p>
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100&q=80" alt="Fatou D." class="author-avatar">
+          <div>
+            <div class="author-name">Fatou & Serge Dossou</div>
+            <div class="author-location">Porto-Novo, Bénin</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div class="section-tag" style="color: var(--or)">Notre Univers</div>
+      <h2 class="section-title">
+        Un festin pour les<br>
+        <span class="gold-text">yeux et le palais</span>
+      </h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=80" alt="Yaourt artisanal" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80'">
+        <div class="gallery-item-overlay"><span>Yaourt Nature</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.1s">
+        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&q=80" alt="Dégué au mil" onerror="this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80'">
+        <div class="gallery-item-overlay"><span>Dégué au Mil</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.15s">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80" alt="Dégué couscous" onerror="this.src='https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&q=80'">
+        <div class="gallery-item-overlay"><span>Dégué Couscous</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.2s">
+        <img src="https://images.unsplash.com/photo-1571167530149-c1105da4b1d5?w=500&q=80" alt="Préparation" onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80'">
+        <div class="gallery-item-overlay"><span>Préparation</span></div>
+      </div>
+      <div class="gallery-item reveal" style="transition-delay:0.25s">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Présentation" onerror="this.src='https://images.unsplash.com/photo-1571167530149-c1105da4b1d5?w=500&q=80'">
+        <div class="gallery-item-overlay"><span>Saveurs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="section-tag">Nous Trouver</div>
+        <h2 class="section-title">
+          Passez votre<br>
+          <span class="gold-text">commande dès maintenant</span>
+        </h2>
+        <div class="divider" style="margin-left:0"></div>
+        <p>
+          Contactez-nous via WhatsApp pour passer commande, nous poser vos questions ou planifier une commande pour votre prochain événement. Nous sommes réactifs et toujours prêts à vous régaler !
+        </p>
+        <div class="contact-items">
+          <a href="tel:+22996842684" class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-item-label">Téléphone</div>
+              <div class="contact-item-value">+229 96 84 26 84</div>
+            </div>
+          </a>
+          <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20passer%20une%20commande%20%F0%9F%98%8A" target="_blank" class="contact-item">
+            <div class="contact-item-icon" style="background: linear-gradient(135deg, #25D366, #128C7E)"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value">Commandez en un clic</div>
+            </div>
+          </a>
+          <div class="contact-item" style="cursor:default">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-item-label">Localisation</div>
+              <div class="contact-item-value">Koutongbé, Porto-Novo, Bénin</div>
+            </div>
+          </div>
+          <div class="contact-item" style="cursor:default">
+            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-item-label">Disponibilité</div>
+              <div class="contact-item-value">Tous les jours, 7h – 19h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="map-wrapper">
+          <div class="map-placeholder">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Dégué Délice</h3>
+            <p>Koutongbé, Porto-Novo<br>République du Bénin</p>
+            <a 
+              href="https://maps.google.com/?q=Porto-Novo+Koutongbe+Benin" 
+              target="_blank" 
+              class="btn btn-gold"
+              style="margin-top:16px; font-size:11px; padding:10px 24px"
+            >
+              <i class="fas fa-directions"></i> Obtenir l'itinéraire
+            </a>
+          </div>
+        </div>
+        <div style="margin-top:24px; padding:24px; background:var(--bordeaux); border-radius:var(--radius); text-align:center;">
+          <p style="color:rgba(253,246,236,0.75); font-size:0.9rem; margin-bottom:16px;">
+            🎁 Commandez maintenant et savourez l'authenticité du Bénin livrée chez vous !
+          </p>
+          <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20passer%20une%20commande%20%F0%9F%98%8A" target="_blank" class="btn btn-gold" style="width:100%; justify-content:center;">
+            <i class="fab fa-whatsapp"></i>
+            Commandez sur WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Dégué Délice</div>
+        <div class="footer-logo-sub">Boutique Artisanale · Bénin</div>
+        <p>
+          Là où le goût retrouve ses racines. Yaourt artisanal, dégué au couscous et au mil, préparés avec amour à Porto-Novo, Koutongbé. Pour chaque moment de bonheur et chaque célébration de la vie.
+        </p>
+        <div class="footer-socials">
+          <a href="https://wa.me/22996842684" target="_blank" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#about">Notre Histoire</a></li>
+          <li><a href="#products">Nos Produits</a></li>
+          <li><a href="#events">Événements</a></li>
+          <li><a href="#why">Pourquoi Nous</a></li>
+          <li><a href="#testimonials">Témoignages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Produits</h4>
+        <ul class="footer-links">
+          <li><a href="#products">Yaourt au Lait</a></li>
+          <li><a href="#products">Dégué au Couscous</a></li>
+          <li><a href="#products">Dégué au Mil</a></li>
+          <li><a href="#events">Commandes Événements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+22996842684">+229 96 84 26 84</a></li>
+          <li><a href="https://wa.me/22996842684" target="_blank">WhatsApp</a></li>
+          <li><a href="#contact">Koutongbé, Porto-Novo</a></li>
+          <li><a href="#contact">Bénin 🇧🇯</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Dégué Délice</span>. Tous droits réservés. Boutique artisanale à Porto-Novo, Bénin.</p>
+      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(253,246,236,0.5); font-size:14px;">
+        Fait avec <span style="color:var(--bordeaux-light)">♥</span> et tradition
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== WHATSAPP FLOAT ==================== -->
+<div class="whatsapp-float">
+  <div class="whatsapp-tooltip">Commandez sur WhatsApp 😊</div>
+  <a href="https://wa.me/22996842684?text=Bonjour%20D%C3%A9gu%C3%A9%20D%C3%A9lice%2C%20je%20voudrais%20passer%20une%20commande%20%F0%9F%98%8A" target="_blank" class="whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  // ---- Navbar scroll ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ---- Mobile menu ----
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+  }
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ---- Staggered card reveals ----
+  const cards = document.querySelectorAll('.product-card, .why-card, .testimonial-card');
+  cards.forEach((card, i) => {
+    if (!card.style.transitionDelay) {
+      card.style.transitionDelay = (i * 0.08) + 's';
+    }
+  });
+
+  // ---- Smooth active nav highlight ----
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.color = 'var(--or)';
+      }
+    });
+  });
+
+  // ---- Parallax subtle effect on hero ----
+  const heroBg = document.querySelector('.hero-bg');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    if (heroBg && scrolled < window.innerHeight) {
+      heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+    }
+  });
+
+  // ---- Counter animation for stats ----
+  const counters = document.querySelectorAll('.stat-number');
+  let counted = false;
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        // subtle pulse animation
+        counters.forEach(c => {
+          c.style.animation = 'none';
+          c.offsetHeight;
+          c.style.animation = 'fadeSlideDown 0.6s ease both';
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsBar = document.querySelector('.stats-bar');
+  if (statsBar) statsObs.observe(statsBar);
+</script>
+
+</body>
+</html>
